@@ -1,0 +1,59 @@
+package com.mile1.service;
+
+import com.mile1.bean.Student;
+import com.mile1.exception.NullMarksArrayException;
+import com.mile1.exception.NullNameExcaption;
+import com.mile1.exception.NullStudentObjectException;
+
+public class StudentReport {
+
+    public String validate(Student student)
+            throws NullNameExcaption,
+            NullMarksArrayException,
+            NullStudentObjectException {
+
+        if (student == null) {
+            throw new NullStudentObjectException();
+        }
+
+        if (student.getName() == null) {
+            throw new NullNameExcaption();
+        }
+
+        if (student.getMarks() == null) {
+            throw new NullMarksArrayException();
+        }
+
+        return "VALID";
+    }
+
+    public String findGrades(Student student) {
+
+        int[] marks = student.getMarks();
+
+        for (int mark : marks) {
+            if (mark < 35) {
+                student.setGrade("F");
+                return "F";
+            }
+        }
+
+        int sum = 0;
+
+        for (int mark : marks) {
+            sum += mark;
+        }
+
+        if (sum < 150) {
+            student.setGrade("C");
+        } else if (sum < 200) {
+            student.setGrade("B");
+        } else if (sum < 250) {
+            student.setGrade("A");
+        } else {
+            student.setGrade("A+");
+        }
+
+        return student.getGrade();
+    }
+}
